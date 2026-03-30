@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hand Gesture Canvas FX</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div id="root">
+
+  <h1>Hand Gesture Canvas FX</h1>
+
+  <!-- Stage: webcam feed + effect canvases layered on top -->
+  <div id="stage">
+    <video id="webcam" autoplay playsinline muted></video>
+    <canvas id="fx-canvas"></canvas>
+    <canvas id="overlay-canvas"></canvas>
+    <div id="gesture-badge">
+      <span id="gesture-dot"></span>
+      <span id="gesture-label">Waiting…</span>
+    </div>
+    <button id="start-btn">&#9654; Enable Camera</button>
+  </div>
+
+  <!-- Controls row -->
+  <div id="controls">
+    <span id="status-bar">Click Enable Camera to start</span>
+    <button id="clear-btn">Clear canvas</button>
+  </div>
+
+  <!-- Live debug panel -->
+  <div id="debug">Waiting…</div>
+
+  <!-- Gesture legend -->
+  <div id="legend">
+    <div class="leg-item">
+      <span class="leg-swatch" style="background:#f7c948"></span>
+      Open hand — particle burst
+    </div>
+    <div class="leg-item">
+      <span class="leg-swatch" style="background:#4af7a0"></span>
+      Fist — paint trail
+    </div>
+    <div class="leg-item">
+      <span class="leg-swatch" style="background:#f74a4a"></span>
+      One finger — laser beam
+    </div>
+    <div class="leg-item">
+      <span class="leg-swatch" style="background:#a04af7"></span>
+      Peace sign — spiral vortex
+    </div>
+    <div class="leg-item">
+      <span class="leg-swatch" style="background:#4ab8f7"></span>
+      Three fingers — ripple wave
+    </div>
+  </div>
+
+</div>
+
+<!-- Load modules in dependency order (no build tools needed) -->
+<script src="js/gestures.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
